@@ -70,7 +70,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1230;font-family:-a
 <script>
 document.getElementById('face').src=A.avatar_helal;
 Promise.all(['t1.txt','t2.txt','t3.txt'].map(function(n){return fetch(n).then(function(r){return r.text();});})).then(function(p){
- var s=document.createElement('script');s.textContent=p.join('');document.head.appendChild(s);
+ var s=document.createElement('script');s.textContent=p.map(function(x,i){return i<2?x.replace(/\n$/,''):x;}).join('');document.head.appendChild(s);
  var g=document.createElement('script');g.src='game.js';document.body.appendChild(g);
 }).catch(function(e){document.getElementById('loading').textContent='محتاج نت لأول فتح بس. افتح اللينك مرة مع النت.';});
 </script>
